@@ -5,13 +5,13 @@ import java.util.Scanner;
 public class UserInterface {
 
     public static Scanner scanner = new Scanner(System.in);
-   public static boolean run = false;
-
+    public static boolean run = false;
+    public static int userInput;
     public static void main(String[] args) {
         homeScreen();
 
     }
-
+    //display home screen and
     public static void homeScreen(){
         System.out.println("===============================");
         System.out.println("=========>> Pizza N <<=========");
@@ -21,7 +21,8 @@ public class UserInterface {
             System.out.println("Pleas select Number");
             System.out.println("1)New order");
             System.out.println("0)Exit");
-            int userInput;
+
+            // check the user input
             while (true){
                 try {
                     userInput = scanner.nextInt();
@@ -39,6 +40,7 @@ public class UserInterface {
                     System.out.println("Wrong input Pleas select 1 or 0 Only");
                     scanner.nextLine();
                 }
+                scanner.nextLine();
             }
 
 
@@ -46,14 +48,53 @@ public class UserInterface {
         }
 
     }
+    //display product list
     public static void orderScreen(){
+        System.out.println();
+        System.out.println("Pleas Select a number");
+        System.out.println("1)Add Pizza \n" +
+                "2)Add Drink \n" +
+                "3)Add Garlic Knots \n" +
+                "4)Checkout \n" +
+                "0)Cancel Order");
 
+        // check the user input
+        while (true){
+        try {
+            userInput = scanner.nextInt();
+            switch (userInput) {
+                case 1:
+                    addPizza();
+                    return;
+                case 2:
+                    addDrink();
+                    return;
+                case 3:
+                    addGarlicKnots();
+                    return;
+                case 4:
+                    checkout();
+                    return;
+                case 0:
+                    homeScreen();
+                    return;
+
+                default:
+                    System.out.println("Wrong Number Pleas select 1, 2, 3, 4 or 0 Only");
+            }
+
+        }catch (Exception e){
+            System.out.println("Wrong input Pleas select 1, 2, 3, 4 or 0 Only");
+            scanner.nextLine();
+        }
+        }
     }
     public static void addPizza(){
+        System.out.println("PIZZA");
 
     }
     public static void addDrink(){
-
+        System.out.println("drink");
     }
     public static void addGarlicKnots(){
 
