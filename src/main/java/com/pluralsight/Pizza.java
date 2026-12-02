@@ -48,6 +48,10 @@ public class Pizza implements OrderItem {
     public void setToppings(List<Topping> toppings) {
         this.toppings = toppings;
     }
+
+    public void addTopping(Topping topping){
+        toppings.add(topping);
+    }
     @Override
     public BigDecimal getPrice(){
 
@@ -58,6 +62,11 @@ public class Pizza implements OrderItem {
             total = total.add(new BigDecimal("12.00"));
         }else if (size == 18){
             total = total.add(new BigDecimal("16.50"));
+        }
+
+        for (Topping topping : toppings) {
+            total = total.add(topping.getPrice(size));
+
         }
 
         return total;
