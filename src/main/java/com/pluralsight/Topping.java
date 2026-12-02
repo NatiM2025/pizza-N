@@ -12,6 +12,5 @@ public abstract class Topping {
     public String getName() {
         return name;
     }
-
-    public abstract BigDecimal getPrice(String size);
+    public abstract BigDecimal getPrice(int size);
 }
