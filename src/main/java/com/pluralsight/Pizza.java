@@ -17,6 +17,7 @@ public class Pizza {
         this.Toppings = new ArrayList<>();
     }
     public void setCrust(String crust){
+        this.crust = crust;
 
     }
     public BigDecimal getPrice(){
