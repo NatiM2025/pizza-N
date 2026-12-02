@@ -5,7 +5,7 @@ import java.util.Scanner;
 public class UserInterface {
 
     public static Scanner scanner = new Scanner(System.in);
-    public static boolean run = false;
+    public static boolean run = true;
     public static int userInput;
     public static void main(String[] args) {
         homeScreen();
@@ -17,7 +17,7 @@ public class UserInterface {
         System.out.println("=========>> Pizza N <<=========");
         System.out.println("===============================");
         System.out.println();
-        while (run == false){
+        while (run == true){
             System.out.println("Pleas select Number");
             System.out.println("1)New order");
             System.out.println("0)Exit");
@@ -30,7 +30,7 @@ public class UserInterface {
                         orderScreen();
                         return;
                     } else if (userInput == 0) {
-                        run=true;
+                        run=false;
                         System.out.println("========= See you nex time! =========");
                     }else {
                         System.out.println("Wrong Number Pleas select 1 or 0 ");
@@ -59,7 +59,8 @@ public class UserInterface {
                 "0)Cancel Order");
 
         // check the user input
-        while (true){
+        run = true;
+        while (run = true){
         try {
             userInput = scanner.nextInt();
             switch (userInput) {
@@ -99,25 +100,30 @@ public class UserInterface {
         System.out.println("0)Done");
         String crust = "";
 // check the user input
-        while (true) {
+        run = true;
+        while (run) {
             try {
                 userInput = scanner.nextInt();
                 switch (userInput) {
                     case 1:
                         crust = "thin";
-                        return;
+                        run = false;
+                        break;
                     case 2:
                         crust = "regular";
-                        return;
+                        run = false;
+                        break;
                     case 3:
                         crust = "thick";
-                        return;
+                        run = false;
+                        break;
                     case 4:
                         crust = "cauliflower";
-                        return;
+                        run = false;
+                        break;
                     case 0:
 
-                        return;
+                        break;
 
                     default:
                         System.out.println("Wrong Number Pleas select 1, 2, 3, 4 or 0 Only");
@@ -127,8 +133,79 @@ public class UserInterface {
                 System.out.println("Wrong input Pleas select 1, 2, 3, 4 or 0 Only");
                 scanner.nextLine();
             }
+        }
+// asking the user for stuffed crust and save true or false
+        System.out.println("Do you want stuffed crust?");
+        System.out.println("1)Yes");
+        System.out.println("2)No");
+        boolean stuffedCrust = false;
+        run = true;
+        while (run) {
+            try {
+                userInput = scanner.nextInt();
+                switch (userInput) {
+                    case 1:
+                        stuffedCrust = true;
+                        run = false;
+                        break;
+                    case 2:
+                        stuffedCrust = false;
+                        run = false;
+                        break;
+
+                    default:
+                        System.out.println("Wrong Number Pleas select 1 or 2 Only");
+                }
+
+            } catch (Exception e) {
+                System.out.println("Wrong input Pleas select 1 or 2 Only");
+                scanner.nextLine();
+            }
+
+        }
+
+        //show the size list and check the user input and save the size
+
+        System.out.println("Select pizza size");
+        System.out.println("1)8\"");
+        System.out.println("2)12\"");
+        System.out.println("3)16\"");
+        int size = 0;
+        run = true;
+        while (run) {
+            try {
+                userInput = scanner.nextInt();
+                switch (userInput) {
+                    case 1:
+                        size = 8;
+                        run = false;
+                        break;
+                    case 2:
+                        size = 12;
+                        run = false;
+                        break;
+                    case 3:
+                        size = 16;
+                        run = false;
+                        break;
+
+                    default:
+                        System.out.println("Wrong Number Pleas select 1, 2 or 3 Only");
+                }
+
+            } catch (Exception e) {
+                System.out.println("Wrong input Pleas select 1, 2, or 3 Only");
+                scanner.nextLine();
+            }
+
+        }
+
+        Pizza pizza = new Pizza(crust,size,stuffedCrust);
+
+        System.out.println(pizza.getCrust() + pizza.getSize() + pizza.isStuffedCrust());
+
 // showing a Meat list and save
-            System.out.println("Select your Toppings");
+           System.out.println("Select your Toppings");
             System.out.println("Meat");
             System.out.println("1)pepperoni");
             System.out.println("2)sausage");
@@ -173,9 +250,8 @@ public class UserInterface {
                     scanner.nextLine();
                 }
             }
-        }
 
-        // asking for extra Meat
+            // asking for extra Meat
 
     }
 
