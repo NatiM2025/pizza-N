@@ -99,7 +99,6 @@ public class UserInterface {
         System.out.println("2)Regular");
         System.out.println("3)Thick");
         System.out.println("4)Cauliflower");
-        System.out.println("0)Done");
         String crust = "";
 // check the user input
         run = true;
@@ -122,9 +121,6 @@ public class UserInterface {
                     case 4:
                         crust = "cauliflower";
                         run = false;
-                        break;
-                    case 0:
-
                         break;
 
                     default:
@@ -213,6 +209,7 @@ public class UserInterface {
             System.out.println("4)bacon");
             System.out.println("5)chicken");
             System.out.println("6)Meatball");
+            System.out.println("0)Done");
 
 // check the user input
         run = true;
@@ -231,8 +228,8 @@ public class UserInterface {
                             break;
                         case 3:
                              extra = askExtra("Meat");
-                            pizza.addTopping(new Meat("hame", extra));
-                            return;
+                            pizza.addTopping(new Meat("ham", extra));
+                            break;
                         case 4:
                              extra = askExtra("Meat");
                             pizza.addTopping(new Meat("bacon", extra));
@@ -245,7 +242,8 @@ public class UserInterface {
                              extra = askExtra("Meat");
                             pizza.addTopping(new Meat("Meatball", extra));
                             break;
-
+                        case 0:
+                            run = false;
                         default:
                             System.out.println("Wrong Number Pleas select 1, 2, 3, 4, 5, or 6 Only");
                     }
@@ -262,8 +260,9 @@ public class UserInterface {
         System.out.println("1)Mozzarella");
         System.out.println("2)Parmesan");
         System.out.println("3)Ricotta");
-        System.out.println("4)Got Cheese");
-        System.out.println("6)Feta");
+        System.out.println("4)Goat Cheese");
+        System.out.println("5)Feta");
+        System.out.println("0)Done");
         String cheese = "";
 // check the user input
         run = true;
@@ -274,29 +273,27 @@ public class UserInterface {
                     case 1:
                         extra = askExtra("Cheese");
                         pizza.addTopping(new Cheese("Mozzarella", extra));
-                        run = false;
                         break;
                     case 2:
                         extra = askExtra("Cheese");
                         pizza.addTopping(new Cheese("Parmesan", extra));
-                        run = false;
                         break;
                     case 3:
                         extra = askExtra("Cheese");
                         pizza.addTopping(new Cheese("Ricotta", extra));
-                        run = false;
                         break;
                     case 4:
                         extra = askExtra("Cheese");
-                        pizza.addTopping(new Cheese("Got Cheese", extra));
-                        run = false;
+                        pizza.addTopping(new Cheese("Goat Cheese", extra));
                         break;
                     case 5:
                         extra = askExtra("Cheese");
                         pizza.addTopping(new Cheese("Feta", extra));
-                        run = false;
                         break;
 
+                    case 0:
+                        run = false;
+                        break;
                     default:
                         System.out.println("Wrong Number Pleas select 1, 2, 3, 4 or 5 Only");
                 }
@@ -388,19 +385,19 @@ public class UserInterface {
                         pizza.addTopping(new Sauces("Marinara"));
                         break;
                     case 2:
-                        pizza.addTopping(new RegularTopping("Alfredo"));
+                        pizza.addTopping(new Sauces("Alfredo"));
                         break;
                     case 3:
-                        pizza.addTopping(new RegularTopping("Pesto"));
+                        pizza.addTopping(new Sauces("Pesto"));
                         break;
                     case 4:
-                        pizza.addTopping(new RegularTopping("BBQ"));
+                        pizza.addTopping(new Sauces("BBQ"));
                         break;
                     case 5:
-                        pizza.addTopping(new RegularTopping("Buffalo"));
+                        pizza.addTopping(new Sauces("Buffalo"));
                         break;
                     case 6:
-                        pizza.addTopping(new RegularTopping("Oliva oil"));
+                        pizza.addTopping(new Sauces("Olive oil"));
                         break;
                     case 0:
                         run = false;
@@ -417,6 +414,7 @@ public class UserInterface {
         }
 
                 order.addItem(pizza);
+        System.out.println(order.getTotal());
     }
 
     // asking for extra
@@ -449,6 +447,7 @@ public class UserInterface {
             }
 
         }
+        run = true;
         return extra;
     }
 
