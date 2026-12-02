@@ -90,7 +90,86 @@ public class UserInterface {
         }
     }
     public static void addPizza(){
-        System.out.println("PIZZA");
+        System.out.println("Select your crust");
+        System.out.println("1)Thin");
+        System.out.println("2)Regular");
+        System.out.println("3)Thick");
+        System.out.println("4)Cauliflower");
+        System.out.println("0)Done");
+// check the user input
+        while (true) {
+            try {
+                userInput = scanner.nextInt();
+                switch (userInput) {
+                    case 1:
+                        return;
+                    case 2:
+
+                        return;
+                    case 3:
+
+                        return;
+                    case 4:
+
+                        return;
+                    case 0:
+
+                        return;
+
+                    default:
+                        System.out.println("Wrong Number Pleas select 1, 2, 3, 4 or 0 Only");
+                }
+
+            } catch (Exception e) {
+                System.out.println("Wrong input Pleas select 1, 2, 3, 4 or 0 Only");
+                scanner.nextLine();
+            }
+
+            System.out.println("Select your Toppings");
+            System.out.println("Meat");
+            System.out.println("1)pepperoni");
+            System.out.println("2)sausage");
+            System.out.println("3)ham");
+            System.out.println("4)bacon");
+            System.out.println("5)chicken");
+            System.out.println("5)Meatball");
+            System.out.println("0)Done");
+// check the user input
+            while (true) {
+                try {
+                    userInput = scanner.nextInt();
+                    switch (userInput) {
+                        case 1:
+                            return;
+                        case 2:
+
+                            return;
+                        case 3:
+
+                            return;
+                        case 4:
+
+                            return;
+                        case 5:
+
+                            return;
+                        case 6:
+
+                            return;
+                        case 0:
+
+                            return;
+
+                        default:
+                            System.out.println("Wrong Number Pleas select 1, 2, 3, 4, 5, 6 or 0 Only");
+                    }
+
+                } catch (Exception e) {
+                    System.out.println("Wrong input Pleas select 1, 2, 3, 4, 5, 6 or 0 Only");
+                    scanner.nextLine();
+                }
+            }
+        }
 
     }
     public static void addDrink(){
