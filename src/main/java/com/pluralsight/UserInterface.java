@@ -271,27 +271,27 @@ public class UserInterface {
                 switch (userInput) {
                     case 1:
                         extra = askExtra("Cheese");
-                        pizza.addTopping(new Meat("Mozzarella", extra));
+                        pizza.addTopping(new Cheese("Mozzarella", extra));
                         run = false;
                         break;
                     case 2:
                         extra = askExtra("Cheese");
-                        pizza.addTopping(new Meat("Parmesan", extra));
+                        pizza.addTopping(new Cheese("Parmesan", extra));
                         run = false;
                         break;
                     case 3:
                         extra = askExtra("Cheese");
-                        pizza.addTopping(new Meat("Ricotta", extra));
+                        pizza.addTopping(new Cheese("Ricotta", extra));
                         run = false;
                         break;
                     case 4:
                         extra = askExtra("Cheese");
-                        pizza.addTopping(new Meat("Got Cheese", extra));
+                        pizza.addTopping(new Cheese("Got Cheese", extra));
                         run = false;
                         break;
                     case 5:
                         extra = askExtra("Cheese");
-                        pizza.addTopping(new Meat("Feta", extra));
+                        pizza.addTopping(new Cheese("Feta", extra));
                         run = false;
                         break;
 
@@ -304,7 +304,115 @@ public class UserInterface {
                 scanner.nextLine();
             }
         }
+// asking the user for Regular topping and save
+        System.out.println("Select your RegularTopping");
+        System.out.println("1)Onion");
+        System.out.println("2)Mushrooms");
+        System.out.println("3)Bell peppers");
+        System.out.println("4)Olives");
+        System.out.println("5)Tomatoes");
+        System.out.println("6)Spinach");
+        System.out.println("7)basil");
+        System.out.println("8)Pineapple");
+        System.out.println("9)anchovies");
+        System.out.println("0)Done");
+        String regularTopping = "";
+// check the user input
+        run = true;
+        while (run) {
+            try {
+                userInput = scanner.nextInt();
+                switch (userInput) {
+                    case 1:
+                        pizza.addTopping(new RegularTopping("Onion"));
+                        break;
+                    case 2:
+                        pizza.addTopping(new RegularTopping("Mushrooms"));
+                        break;
+                    case 3:
+                        pizza.addTopping(new RegularTopping("Bell peppers"));
+                        break;
+                    case 4:
+                        pizza.addTopping(new RegularTopping("Olives"));
+                        break;
+                    case 5:
+                        pizza.addTopping(new RegularTopping("Tomatoes"));
+                        break;
+                    case 6:
+                        pizza.addTopping(new RegularTopping("Spinach"));
+                        break;
+                    case 7:
+                        pizza.addTopping(new RegularTopping("basil"));
+                        break;
+                    case 8:
+                        pizza.addTopping(new RegularTopping("Pineapple"));
+                        break;
+                    case 9:
+                        pizza.addTopping(new RegularTopping("anchovies"));
+                        break;
+                    case 0:
+                        run = false;
+                        break;
 
+                    default:
+                        System.out.println("Wrong Number Pleas select 1, 2, 3, 4, 5, 6, 7, 8, 9 or 0 Only");
+                }
+
+            } catch (Exception e) {
+                System.out.println("Wrong input Pleas select 1, 2, 3, 4, 5, 6, 7, 8, 9 or 0 Only");
+                scanner.nextLine();
+            }
+        }
+
+
+
+        // asking the user for Sauces and save
+        System.out.println("Select your Sauce");
+        System.out.println("1)Marinara");
+        System.out.println("2)Alfredo");
+        System.out.println("3)Pesto");
+        System.out.println("4)BBQ");
+        System.out.println("5)Buffalo");
+        System.out.println("6)Olive oil");
+        System.out.println("0)Done");
+        String sauce= "";
+// check the user input
+        run = true;
+        while (run) {
+            try {
+                userInput = scanner.nextInt();
+                switch (userInput) {
+                    case 1:
+                        pizza.addTopping(new Sauces("Marinara"));
+                        break;
+                    case 2:
+                        pizza.addTopping(new RegularTopping("Alfredo"));
+                        break;
+                    case 3:
+                        pizza.addTopping(new RegularTopping("Pesto"));
+                        break;
+                    case 4:
+                        pizza.addTopping(new RegularTopping("BBQ"));
+                        break;
+                    case 5:
+                        pizza.addTopping(new RegularTopping("Buffalo"));
+                        break;
+                    case 6:
+                        pizza.addTopping(new RegularTopping("Oliva oil"));
+                        break;
+                    case 0:
+                        run = false;
+                        break;
+
+                    default:
+                        System.out.println("Wrong Number Pleas select 1, 2, 3, 4, 5, 6or 0 Only");
+                }
+
+            } catch (Exception e) {
+                System.out.println("Wrong input Pleas select 1, 2, 3, 4, 5, 6 or 0 Only");
+                scanner.nextLine();
+            }
+        }
 
     }
 
