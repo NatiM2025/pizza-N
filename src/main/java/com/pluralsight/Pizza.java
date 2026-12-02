@@ -4,27 +4,63 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Pizza {
+public class Pizza implements OrderItem {
     private String crust;
     private int size;
     private boolean stuffedCrust;
-    private List<Topping> Toppings;
+    private List<Topping> toppings;
 
     public Pizza(String crust, int size, boolean stuffedCrust) {
         this.crust = crust;
         this.size = size;
         this.stuffedCrust = stuffedCrust;
-        this.Toppings = new ArrayList<>();
+        this.toppings = new ArrayList<>();
     }
-    public void setCrust(String crust){
-        this.crust = crust;
 
+    public String getCrust() {
+        return crust;
     }
+
+    public void setCrust(String crust) {
+        this.crust = crust;
+    }
+
+    public int getSize() {
+        return size;
+    }
+
+    public void setSize(int size) {
+        this.size = size;
+    }
+
+    public boolean isStuffedCrust() {
+        return stuffedCrust;
+    }
+
+    public void setStuffedCrust(boolean stuffedCrust) {
+        this.stuffedCrust = stuffedCrust;
+    }
+
+    public List<Topping> getToppings() {
+        return toppings;
+    }
+
+    public void setToppings(List<Topping> toppings) {
+        this.toppings = toppings;
+    }
+    @Override
     public BigDecimal getPrice(){
 
-        return BigDecimal.ZERO;
+        BigDecimal total = BigDecimal.ZERO;
+        if (size == 8){
+            total = total.add(new BigDecimal("8.50"));
+        }else if (size == 12){
+            total = total.add(new BigDecimal("12.00"));
+        }else if (size == 18){
+            total = total.add(new BigDecimal("16.50"));
+        }
+
+        return total;
     }
-    public void addTopping (Topping topping){
-        Toppings.add(topping);
-    }
+
 }
