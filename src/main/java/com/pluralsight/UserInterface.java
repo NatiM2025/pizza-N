@@ -199,10 +199,8 @@ public class UserInterface {
             }
 
         }
-
         Pizza pizza = new Pizza(crust,size,stuffedCrust);
 
-        System.out.println(pizza.getCrust() + pizza.getSize() + pizza.isStuffedCrust());
 
 // showing a Meat list and save
            System.out.println("Select your Toppings");
@@ -212,30 +210,38 @@ public class UserInterface {
             System.out.println("3)ham");
             System.out.println("4)bacon");
             System.out.println("5)chicken");
-            System.out.println("5)Meatball");
-            System.out.println("0)Done");
+            System.out.println("6)Meatball");
+
 // check the user input
-            while (true) {
+        run = true;
+        boolean extra;
+            while (run) {
                 try {
                     userInput = scanner.nextInt();
                     switch (userInput) {
                         case 1:
-
+                             extra = askExtra();
+                            pizza.addTopping(new Meat("pepperoni", extra));
                             return;
                         case 2:
-
+                             extra = askExtra();
+                            pizza.addTopping(new Meat("sausage", extra));
                             return;
                         case 3:
-
+                             extra = askExtra();
+                            pizza.addTopping(new Meat("hame", extra));
                             return;
                         case 4:
-
+                             extra = askExtra();
+                            pizza.addTopping(new Meat("bacon", extra));
                             return;
                         case 5:
-
+                             extra = askExtra();
+                            pizza.addTopping(new Meat("chicken", extra));
                             return;
                         case 6:
-
+                             extra = askExtra();
+                            pizza.addTopping(new Meat("Meatball", extra));
                             return;
                         case 0:
 
@@ -251,8 +257,40 @@ public class UserInterface {
                 }
             }
 
+
             // asking for extra Meat
 
+    }
+    public static boolean askExtra (){
+        System.out.println("Do you want extra meat?");
+        System.out.println("1)Yes");
+        System.out.println("2)No");
+        boolean extra = false;
+        run = true;
+        while (run) {
+            try {
+                userInput = scanner.nextInt();
+                switch (userInput) {
+                    case 1:
+                        extra = true;
+                        run = false;
+                        break;
+                    case 2:
+                        extra = false;
+                        run = false;
+                        break;
+
+                    default:
+                        System.out.println("Wrong Number Pleas select 1 or 2 Only");
+                }
+
+            } catch (Exception e) {
+                System.out.println("Wrong input Pleas select 1 or 2 Only");
+                scanner.nextLine();
+            }
+
+        }
+        return extra;
     }
 
     public static void addDrink(){
