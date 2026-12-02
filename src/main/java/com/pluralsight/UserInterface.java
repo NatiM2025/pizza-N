@@ -7,6 +7,7 @@ public class UserInterface {
     public static Scanner scanner = new Scanner(System.in);
     public static boolean run = true;
     public static int userInput;
+    private static Order order;
     public static void main(String[] args) {
         homeScreen();
 
@@ -27,6 +28,7 @@ public class UserInterface {
                 try {
                     userInput = scanner.nextInt();
                     if (userInput == 1){
+                        order = new Order();
                         orderScreen();
                         return;
                     } else if (userInput == 0) {
@@ -414,6 +416,7 @@ public class UserInterface {
             }
         }
 
+                order.addItem(pizza);
     }
 
     // asking for extra

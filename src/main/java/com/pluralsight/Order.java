@@ -6,7 +6,7 @@ import java.util.List;
 public class Order {
     private List<OrderItem> items;
 
-    public Order(List<OrderItem> items) {
+    public Order() {
         this.items = items;
     }
     public void addItem(OrderItem item){
