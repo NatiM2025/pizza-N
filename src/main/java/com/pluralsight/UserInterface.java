@@ -90,27 +90,30 @@ public class UserInterface {
         }
     }
     public static void addPizza(){
+        // showing a Crust list and save
         System.out.println("Select your crust");
         System.out.println("1)Thin");
         System.out.println("2)Regular");
         System.out.println("3)Thick");
         System.out.println("4)Cauliflower");
         System.out.println("0)Done");
+        String crust = "";
 // check the user input
         while (true) {
             try {
                 userInput = scanner.nextInt();
                 switch (userInput) {
                     case 1:
+                        crust = "thin";
                         return;
                     case 2:
-
+                        crust = "regular";
                         return;
                     case 3:
-
+                        crust = "thick";
                         return;
                     case 4:
-
+                        crust = "cauliflower";
                         return;
                     case 0:
 
@@ -124,7 +127,7 @@ public class UserInterface {
                 System.out.println("Wrong input Pleas select 1, 2, 3, 4 or 0 Only");
                 scanner.nextLine();
             }
-
+// showing a Meat list and save
             System.out.println("Select your Toppings");
             System.out.println("Meat");
             System.out.println("1)pepperoni");
@@ -140,6 +143,7 @@ public class UserInterface {
                     userInput = scanner.nextInt();
                     switch (userInput) {
                         case 1:
+
                             return;
                         case 2:
 
@@ -171,7 +175,10 @@ public class UserInterface {
             }
         }
 
+        // asking for extra Meat
+
     }
+
     public static void addDrink(){
         System.out.println("drink");
     }
