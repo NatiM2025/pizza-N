@@ -220,49 +220,97 @@ public class UserInterface {
                     userInput = scanner.nextInt();
                     switch (userInput) {
                         case 1:
-                             extra = askExtra();
+                             extra = askExtra("Meat");
                             pizza.addTopping(new Meat("pepperoni", extra));
-                            return;
+                            break;
                         case 2:
-                             extra = askExtra();
+                             extra = askExtra("Meat");
                             pizza.addTopping(new Meat("sausage", extra));
-                            return;
+                            break;
                         case 3:
-                             extra = askExtra();
+                             extra = askExtra("Meat");
                             pizza.addTopping(new Meat("hame", extra));
                             return;
                         case 4:
-                             extra = askExtra();
+                             extra = askExtra("Meat");
                             pizza.addTopping(new Meat("bacon", extra));
-                            return;
+                            break;
                         case 5:
-                             extra = askExtra();
+                             extra = askExtra("Meat");
                             pizza.addTopping(new Meat("chicken", extra));
-                            return;
+                            break;
                         case 6:
-                             extra = askExtra();
+                             extra = askExtra("Meat");
                             pizza.addTopping(new Meat("Meatball", extra));
-                            return;
-                        case 0:
-
-                            return;
+                            break;
 
                         default:
-                            System.out.println("Wrong Number Pleas select 1, 2, 3, 4, 5, 6 or 0 Only");
+                            System.out.println("Wrong Number Pleas select 1, 2, 3, 4, 5, or 6 Only");
                     }
 
                 } catch (Exception e) {
-                    System.out.println("Wrong input Pleas select 1, 2, 3, 4, 5, 6 or 0 Only");
+                    System.out.println("Wrong input Pleas select 1, 2, 3, 4, 5, or 6 Only");
                     scanner.nextLine();
                 }
             }
 
+// asking user for cheese  and save
 
-            // asking for extra Meat
+        System.out.println("Select your cheese");
+        System.out.println("1)Mozzarella");
+        System.out.println("2)Parmesan");
+        System.out.println("3)Ricotta");
+        System.out.println("4)Got Cheese");
+        System.out.println("6)Feta");
+        String cheese = "";
+// check the user input
+        run = true;
+        while (run) {
+            try {
+                userInput = scanner.nextInt();
+                switch (userInput) {
+                    case 1:
+                        extra = askExtra("Cheese");
+                        pizza.addTopping(new Meat("Mozzarella", extra));
+                        run = false;
+                        break;
+                    case 2:
+                        extra = askExtra("Cheese");
+                        pizza.addTopping(new Meat("Parmesan", extra));
+                        run = false;
+                        break;
+                    case 3:
+                        extra = askExtra("Cheese");
+                        pizza.addTopping(new Meat("Ricotta", extra));
+                        run = false;
+                        break;
+                    case 4:
+                        extra = askExtra("Cheese");
+                        pizza.addTopping(new Meat("Got Cheese", extra));
+                        run = false;
+                        break;
+                    case 5:
+                        extra = askExtra("Cheese");
+                        pizza.addTopping(new Meat("Feta", extra));
+                        run = false;
+                        break;
+
+                    default:
+                        System.out.println("Wrong Number Pleas select 1, 2, 3, 4 or 5 Only");
+                }
+
+            } catch (Exception e) {
+                System.out.println("Wrong input Pleas select 1, 2, 3, 4 or 5 Only");
+                scanner.nextLine();
+            }
+        }
+
 
     }
-    public static boolean askExtra (){
-        System.out.println("Do you want extra meat?");
+
+    // asking for extra
+    public static boolean askExtra (String type){
+        System.out.println("Do you want extra " + type + "?");
         System.out.println("1)Yes");
         System.out.println("2)No");
         boolean extra = false;
