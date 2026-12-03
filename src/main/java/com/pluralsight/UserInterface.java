@@ -550,6 +550,8 @@ public class UserInterface {
         System.out.println(order.getTotal());
     }
     public static void addGarlicKnots(){
+        order.addItem(new GarlicKnots());
+        System.out.println(order.getTotal());
 
     }
     public static void checkout(){
