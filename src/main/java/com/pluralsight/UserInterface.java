@@ -18,6 +18,7 @@ public class UserInterface {
         System.out.println("=========>> Pizza N <<=========");
         System.out.println("===============================");
         System.out.println();
+        run = true;
         while (run == true){
             System.out.println("Pleas select Number");
             System.out.println("1)New order");
@@ -563,6 +564,36 @@ public class UserInterface {
             System.out.println(item.getDescription() + " - $" + item.getPrice());
         }
 
+        System.out.println("Confirm your order");
+        System.out.println("1)Confirm");
+        System.out.println("0)Cancel");
+        boolean confirm= false;
+        run = true;
+        while (run) {
+            try {
+                userInput = scanner.nextInt();
+                switch (userInput) {
+                    case 1:
+                        confirm = true;
+                        run = false;
+                        homeScreen();
+                        break;
+                    case 0:
+                        confirm = false;
+                        run = false;
+                        homeScreen();
+                        break;
 
-    }
+                    default:
+                        System.out.println("Wrong Number Pleas select 1 or 2 Only");
+                }
+
+            } catch (Exception e) {
+                System.out.println("Wrong input Pleas select 1 or 2 Only");
+                scanner.nextLine();
+            }
+
+        }
+
+        }
 }
