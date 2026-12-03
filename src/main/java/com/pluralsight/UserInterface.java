@@ -62,32 +62,32 @@ public class UserInterface {
 
         // check the user input
         run = true;
-        while (run = true){
+        while (run){
         try {
             userInput = scanner.nextInt();
             switch (userInput) {
                 case 1:
                     addPizza();
-                    return;
+                    break;
                 case 2:
                     addDrink();
-                    return;
+                    break;
                 case 3:
                     addGarlicKnots();
-                    return;
+                    break;
                 case 4:
                     checkout();
-                    return;
+                    break;
                 case 0:
                     homeScreen();
-                    return;
+                    break;
 
                 default:
                     System.out.println("Wrong Number Pleas select 1, 2, 3, 4 or 0 Only");
             }
 
         }catch (Exception e){
-            System.out.println("Wrong input Pleas select 1, 2, 3, 4 or 0 Only");
+            System.out.println("Wrong input Pleas select 1, 2, 3, 4 or 0 Onlyoo");
             scanner.nextLine();
         }
         }
@@ -200,22 +200,13 @@ public class UserInterface {
         Pizza pizza = new Pizza(crust,size,stuffedCrust);
 
 
-// showing a Meat list and save
-           System.out.println("Select your Toppings");
-            System.out.println("Meat");
-            System.out.println("1)pepperoni");
-            System.out.println("2)sausage");
-            System.out.println("3)ham");
-            System.out.println("4)bacon");
-            System.out.println("5)chicken");
-            System.out.println("6)Meatball");
-            System.out.println("0)Done");
-
-// check the user input
+        // showing a Meat list and save
+       // check the user input
         run = true;
         boolean extra;
             while (run) {
                 try {
+                    meatDisplay();
                     userInput = scanner.nextInt();
                     switch (userInput) {
                         case 1:
@@ -244,6 +235,7 @@ public class UserInterface {
                             break;
                         case 0:
                             run = false;
+                            break;
                         default:
                             System.out.println("Wrong Number Pleas select 1, 2, 3, 4, 5, or 6 Only");
                     }
@@ -255,19 +247,13 @@ public class UserInterface {
             }
 
 // asking user for cheese  and save
-
-        System.out.println("Select your cheese");
-        System.out.println("1)Mozzarella");
-        System.out.println("2)Parmesan");
-        System.out.println("3)Ricotta");
-        System.out.println("4)Goat Cheese");
-        System.out.println("5)Feta");
-        System.out.println("0)Done");
-        String cheese = "";
 // check the user input
+
+        String cheese = "";
         run = true;
         while (run) {
             try {
+                cheeseDisplay();
                 userInput = scanner.nextInt();
                 switch (userInput) {
                     case 1:
@@ -304,22 +290,12 @@ public class UserInterface {
             }
         }
 // asking the user for Regular topping and save
-        System.out.println("Select your RegularTopping");
-        System.out.println("1)Onion");
-        System.out.println("2)Mushrooms");
-        System.out.println("3)Bell peppers");
-        System.out.println("4)Olives");
-        System.out.println("5)Tomatoes");
-        System.out.println("6)Spinach");
-        System.out.println("7)basil");
-        System.out.println("8)Pineapple");
-        System.out.println("9)anchovies");
-        System.out.println("0)Done");
+        // check the user input
         String regularTopping = "";
-// check the user input
         run = true;
         while (run) {
             try {
+                regularToppingDisplay();
                 userInput = scanner.nextInt();
                 switch (userInput) {
                     case 1:
@@ -364,21 +340,13 @@ public class UserInterface {
         }
 
 
-
         // asking the user for Sauces and save
-        System.out.println("Select your Sauce");
-        System.out.println("1)Marinara");
-        System.out.println("2)Alfredo");
-        System.out.println("3)Pesto");
-        System.out.println("4)BBQ");
-        System.out.println("5)Buffalo");
-        System.out.println("6)Olive oil");
-        System.out.println("0)Done");
+        // check the user input
         String sauce= "";
-// check the user input
         run = true;
         while (run) {
             try {
+                sauceDisplay();
                 userInput = scanner.nextInt();
                 switch (userInput) {
                     case 1:
@@ -408,13 +376,62 @@ public class UserInterface {
                 }
 
             } catch (Exception e) {
+                e.printStackTrace();
                 System.out.println("Wrong input Pleas select 1, 2, 3, 4, 5, 6 or 0 Only");
                 scanner.nextLine();
             }
         }
 
-                order.addItem(pizza);
+        order.addItem(pizza);
         System.out.println(order.getTotal());
+
+    }
+    // showing a Meat list
+    public static void meatDisplay() {
+        System.out.println("Select your Toppings");
+        System.out.println("Meat");
+        System.out.println("1)pepperoni");
+        System.out.println("2)sausage");
+        System.out.println("3)ham");
+        System.out.println("4)bacon");
+        System.out.println("5)chicken");
+        System.out.println("6)Meatball");
+        System.out.println("0)Done");
+    }
+    //Showing RegularToppings list
+    public static void regularToppingDisplay() {
+        System.out.println("Select your RegularTopping");
+        System.out.println("1)Onion");
+        System.out.println("2)Mushrooms");
+        System.out.println("3)Bell peppers");
+        System.out.println("4)Olives");
+        System.out.println("5)Tomatoes");
+        System.out.println("6)Spinach");
+        System.out.println("7)basil");
+        System.out.println("8)Pineapple");
+        System.out.println("9)anchovies");
+        System.out.println("0)Done");
+    }
+    //showing sauce list
+    public static void sauceDisplay() {
+        System.out.println("Select your Sauce");
+        System.out.println("1)Marinara");
+        System.out.println("2)Alfredo");
+        System.out.println("3)Pesto");
+        System.out.println("4)BBQ");
+        System.out.println("5)Buffalo");
+        System.out.println("6)Olive oil");
+        System.out.println("0)Done");
+    }
+    //Showing cheese list
+    public static void cheeseDisplay() {
+        System.out.println("Select your cheese");
+        System.out.println("1)Mozzarella");
+        System.out.println("2)Parmesan");
+        System.out.println("3)Ricotta");
+        System.out.println("4)Goat Cheese");
+        System.out.println("5)Feta");
+        System.out.println("0)Done");
     }
 
     // asking for extra
