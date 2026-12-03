@@ -1,13 +1,14 @@
 package com.pluralsight;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.List;
 
 public class Order {
     private List<OrderItem> items;
 
     public Order() {
-        this.items = items;
+        this.items = new ArrayList<>();
     }
     public void addItem(OrderItem item){
         items.add(item);
