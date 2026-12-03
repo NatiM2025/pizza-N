@@ -52,6 +52,18 @@ public class Pizza implements OrderItem {
     public void addTopping(Topping topping){
         toppings.add(topping);
     }
+
+    @Override
+    public String getDescription() {
+        String text = size + " inch " + crust + " pizza";
+        if (stuffedCrust) {
+            text += ", stuffed crust";
+        }
+        for (Topping topping : toppings) {
+            text += ", " + topping.getName();
+        }
+        return text;
+    }
     @Override
     public BigDecimal getPrice(){
 

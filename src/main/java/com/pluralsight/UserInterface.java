@@ -555,6 +555,14 @@ public class UserInterface {
 
     }
     public static void checkout(){
+        if (order.isEmpty()){
+            System.out.println("order Empty");
+        }
+        System.out.println("Total:$" + order.getTotal());
+        for (OrderItem item : order.getItems()) {
+            System.out.println(item.getDescription() + " - $" + item.getPrice());
+        }
+
 
     }
 }

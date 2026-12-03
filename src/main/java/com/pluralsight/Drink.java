@@ -12,6 +12,11 @@ public class Drink implements OrderItem{
     }
 
     @Override
+    public String getDescription() {
+        return "drink " + flavor + " " + size ;
+    }
+
+    @Override
     public BigDecimal getPrice() {
         BigDecimal total = BigDecimal.ZERO;
         if (size.equalsIgnoreCase("small")){

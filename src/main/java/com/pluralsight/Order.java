@@ -7,6 +7,10 @@ import java.util.List;
 public class Order {
     private List<OrderItem> items;
 
+    public List<OrderItem> getItems() {
+        return items;
+    }
+
     public Order() {
         this.items = new ArrayList<>();
     }
