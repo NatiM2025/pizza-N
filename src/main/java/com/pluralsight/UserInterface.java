@@ -467,9 +467,87 @@ public class UserInterface {
         run = true;
         return extra;
     }
-
+// ask the user for the drink and save
     public static void addDrink(){
-        System.out.println("drink");
+        System.out.println("select your drink");
+        System.out.println("1)cola");
+        System.out.println("2)lemonade");
+        System.out.println("3)iced tea");
+        System.out.println("4)water");
+        System.out.println("0)Done");
+        String drinkFlavor = "";
+        run = true;
+        while (run) {
+            try {
+                userInput = scanner.nextInt();
+                switch (userInput) {
+                    case 1:
+                        drinkFlavor = "Cola";
+                        run = false;
+                        break;
+                    case 2:
+                        drinkFlavor = "Lemonade";
+                        run = false;
+                        break;
+                    case 3:
+                        drinkFlavor = "Iced tea";
+                        run = false;
+                        break;
+                    case 4:
+                        drinkFlavor = "Water";
+                        run = false;
+                        break;
+                    case 0:
+                        run = false;
+                        break;
+                        default:
+                        System.out.println("Wrong Number Pleas select 1, 2, 3, 4 or 0 Only");
+                }
+
+            } catch (Exception e) {
+                System.out.println("Wrong input Pleas select 1, 2, 3, 4 or 0 Only");
+                scanner.nextLine();
+            }
+        }
+        //show the size list and check the user input and save the size
+
+        System.out.println("Select drink size");
+        System.out.println("1)Small");
+        System.out.println("2)Medium");
+        System.out.println("3)Large");
+        String drinkSize = "";
+        run = true;
+        while (run) {
+            try {
+                userInput = scanner.nextInt();
+                switch (userInput) {
+                    case 1:
+                        drinkSize = "Small";
+                        run = false;
+                        break;
+                    case 2:
+                        drinkSize = "Medium";
+                        run = false;
+                        break;
+                    case 3:
+                        drinkSize= "Large";
+                        run = false;
+                        break;
+
+                    default:
+                        System.out.println("Wrong Number Pleas select 1, 2 or 3 Only");
+                }
+
+            } catch (Exception e) {
+                System.out.println("Wrong input Pleas select 1, 2, or 3 Only");
+                scanner.nextLine();
+            }
+
+        }
+
+        Drink userDrink = new Drink(drinkFlavor,drinkSize);
+        order.addItem(userDrink);
+        System.out.println(order.getTotal());
     }
     public static void addGarlicKnots(){
 
