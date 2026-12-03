@@ -109,18 +109,22 @@ public class UserInterface {
                 switch (userInput) {
                     case 1:
                         crust = "thin";
+                        System.out.println("Thin crust added");
                         run = false;
                         break;
                     case 2:
                         crust = "regular";
+                        System.out.println("Regular crust added");
                         run = false;
                         break;
                     case 3:
                         crust = "thick";
+                        System.out.println("Thick crust added");
                         run = false;
                         break;
                     case 4:
                         crust = "cauliflower";
+                        System.out.println("Cauliflower crust added");
                         run = false;
                         break;
 
@@ -145,6 +149,7 @@ public class UserInterface {
                 switch (userInput) {
                     case 1:
                         stuffedCrust = true;
+                        System.out.println("Stuffed crust");
                         run = false;
                         break;
                     case 2:
@@ -177,14 +182,17 @@ public class UserInterface {
                 switch (userInput) {
                     case 1:
                         size = 8;
+                        System.out.println("selected 8\"" );
                         run = false;
                         break;
                     case 2:
                         size = 12;
+                        System.out.println("selected 12\"" );
                         run = false;
                         break;
                     case 3:
                         size = 16;
+                        System.out.println("selected 16\"" );
                         run = false;
                         break;
 
@@ -211,28 +219,34 @@ public class UserInterface {
                     userInput = scanner.nextInt();
                     switch (userInput) {
                         case 1:
-                             extra = askExtra("Meat");
+                             extra = askExtra("Meat pepperoni");
                             pizza.addTopping(new Meat("pepperoni", extra));
+                            System.out.println("Pepperoni added");
                             break;
                         case 2:
-                             extra = askExtra("Meat");
+                             extra = askExtra("Meat sausage");
                             pizza.addTopping(new Meat("sausage", extra));
+                            System.out.println("Sausage added");
                             break;
                         case 3:
-                             extra = askExtra("Meat");
+                             extra = askExtra("Meat ham");
                             pizza.addTopping(new Meat("ham", extra));
+                            System.out.println("Ham added");
                             break;
                         case 4:
-                             extra = askExtra("Meat");
+                             extra = askExtra("Meat bacon");
                             pizza.addTopping(new Meat("bacon", extra));
+                            System.out.println("Bacon added");
                             break;
                         case 5:
-                             extra = askExtra("Meat");
+                             extra = askExtra("Meat chicken");
                             pizza.addTopping(new Meat("chicken", extra));
+                            System.out.println("Chicken added");
                             break;
                         case 6:
-                             extra = askExtra("Meat");
+                             extra = askExtra("Meat meatball");
                             pizza.addTopping(new Meat("Meatball", extra));
+                            System.out.println("Meatball added");
                             break;
                         case 0:
                             run = false;
@@ -258,24 +272,29 @@ public class UserInterface {
                 userInput = scanner.nextInt();
                 switch (userInput) {
                     case 1:
-                        extra = askExtra("Cheese");
+                        extra = askExtra("Cheese mozzarella");
                         pizza.addTopping(new Cheese("Mozzarella", extra));
+                        System.out.println("FMozzarella cheese added");
                         break;
                     case 2:
-                        extra = askExtra("Cheese");
+                        extra = askExtra("Cheese Parmesan");
                         pizza.addTopping(new Cheese("Parmesan", extra));
+                        System.out.println("Parmesan cheese added");
                         break;
                     case 3:
-                        extra = askExtra("Cheese");
+                        extra = askExtra("Cheese ricotta");
                         pizza.addTopping(new Cheese("Ricotta", extra));
+                        System.out.println("Ricotta cheese added");
                         break;
                     case 4:
-                        extra = askExtra("Cheese");
+                        extra = askExtra("Goat cheese");
                         pizza.addTopping(new Cheese("Goat Cheese", extra));
+                        System.out.println("Goat cheese added");
                         break;
                     case 5:
-                        extra = askExtra("Cheese");
+                        extra = askExtra("Cheese feta ");
                         pizza.addTopping(new Cheese("Feta", extra));
+                        System.out.println("Feta cheese added");
                         break;
 
                     case 0:
@@ -301,30 +320,39 @@ public class UserInterface {
                 switch (userInput) {
                     case 1:
                         pizza.addTopping(new RegularTopping("Onion"));
+                        System.out.println("Onion added");
                         break;
                     case 2:
                         pizza.addTopping(new RegularTopping("Mushrooms"));
+                        System.out.println("Mushrooms added");
                         break;
                     case 3:
                         pizza.addTopping(new RegularTopping("Bell peppers"));
+                        System.out.println("Bell peppers added");
                         break;
                     case 4:
                         pizza.addTopping(new RegularTopping("Olives"));
+                        System.out.println("Olives added");
                         break;
                     case 5:
                         pizza.addTopping(new RegularTopping("Tomatoes"));
+                        System.out.println("Tomatoes added");
                         break;
                     case 6:
                         pizza.addTopping(new RegularTopping("Spinach"));
+                        System.out.println("Spinach added");
                         break;
                     case 7:
                         pizza.addTopping(new RegularTopping("basil"));
+                        System.out.println("Basil added");
                         break;
                     case 8:
                         pizza.addTopping(new RegularTopping("Pineapple"));
+                        System.out.println("Pineapple added");
                         break;
                     case 9:
                         pizza.addTopping(new RegularTopping("anchovies"));
+                        System.out.println("Anchovies added");
                         break;
                     case 0:
                         run = false;
@@ -352,21 +380,27 @@ public class UserInterface {
                 switch (userInput) {
                     case 1:
                         pizza.addTopping(new Sauces("Marinara"));
+                        System.out.println("Marinara added");
                         break;
                     case 2:
                         pizza.addTopping(new Sauces("Alfredo"));
+                        System.out.println("Alfredo added");
                         break;
                     case 3:
                         pizza.addTopping(new Sauces("Pesto"));
+                        System.out.println("Pesto added");
                         break;
                     case 4:
                         pizza.addTopping(new Sauces("BBQ"));
+                        System.out.println("BBQ added");
                         break;
                     case 5:
                         pizza.addTopping(new Sauces("Buffalo"));
+                        System.out.println("Buffalo added");
                         break;
                     case 6:
                         pizza.addTopping(new Sauces("Olive oil"));
+                        System.out.println("Olive added");
                         break;
                     case 0:
                         run = false;
@@ -385,6 +419,7 @@ public class UserInterface {
 
         order.addItem(pizza);
         System.out.println(order.getTotal());
+        orderScreen();
 
     }
     // showing a Meat list
@@ -484,18 +519,22 @@ public class UserInterface {
                 switch (userInput) {
                     case 1:
                         drinkFlavor = "Cola";
+                        System.out.println("Cola added");
                         run = false;
                         break;
                     case 2:
                         drinkFlavor = "Lemonade";
+                        System.out.println("Lemonade added");
                         run = false;
                         break;
                     case 3:
                         drinkFlavor = "Iced tea";
+                        System.out.println("Iced added");
                         run = false;
                         break;
                     case 4:
                         drinkFlavor = "Water";
+                        System.out.println("Water added");
                         run = false;
                         break;
                     case 0:
@@ -524,14 +563,17 @@ public class UserInterface {
                 switch (userInput) {
                     case 1:
                         drinkSize = "Small";
+                        System.out.println("Size small added");
                         run = false;
                         break;
                     case 2:
                         drinkSize = "Medium";
+                        System.out.println("Size medium added");
                         run = false;
                         break;
                     case 3:
                         drinkSize= "Large";
+                        System.out.println("Size large added");
                         run = false;
                         break;
 
@@ -549,10 +591,12 @@ public class UserInterface {
         Drink userDrink = new Drink(drinkFlavor,drinkSize);
         order.addItem(userDrink);
         System.out.println(order.getTotal());
+        orderScreen();
     }
     public static void addGarlicKnots(){
         order.addItem(new GarlicKnots());
         System.out.println(order.getTotal());
+
 
     }
     public static void checkout(){
