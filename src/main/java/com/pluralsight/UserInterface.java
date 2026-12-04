@@ -27,7 +27,7 @@ public class UserInterface {
             System.out.println("0)Exit");
 
             // check the user input
-            while (true){
+            while (run){
                 try {
                     userInput = scanner.nextInt();
                     if (userInput == 1){
@@ -83,9 +83,23 @@ public class UserInterface {
                     checkout();
                     break;
                 case 0:
-                    homeScreen();
+                    scanner.nextLine();
+                    boolean asking = true;
+                    while (asking) {
+                        System.out.println("Do you want to cancel your order? Y/N");
+                        String answer = scanner.nextLine();
+                        if (answer.equalsIgnoreCase("y")) {
+                            System.out.println("Order canceled ");
+                            homeScreen();
+                            asking = false;
+                        } else if (answer.equalsIgnoreCase("n")) {
+                            orderScreen();
+                            asking = false;
+                        } else {
+                            System.out.println("Wrong input pleas type Y/N");
+                        }
+                    }
                     break;
-
                 default:
                     System.out.println("Wrong Number Pleas select 1, 2, 3, 4 or 0 Only");
             }
@@ -627,8 +641,8 @@ public class UserInterface {
     }
     public static void addGarlicKnots(){
         order.addItem(new GarlicKnots());
-        System.out.println(order.getTotal());
-
+        System.out.println("garlicKnot added $" + order.getTotal());
+        orderScreen();
 
     }
     public static void checkout(){
