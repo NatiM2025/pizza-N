@@ -85,6 +85,10 @@ public class UserInterface {
                     checkout();
                     break;
                 case 0:
+                    if (order.isEmpty()){
+                        System.out.println("order Empty");
+                        orderScreen();
+                    }
                     scanner.nextLine();
                     boolean asking = true;
                     while (asking) {
@@ -691,7 +695,8 @@ public class UserInterface {
                         run = false;
                         break;
                     case 0:
-                        return;
+                        orderScreen();
+                        break;
 
                     default:
                         System.out.println("Wrong Number Pleas select 1, 2 or 3 Only");
