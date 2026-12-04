@@ -6,6 +6,8 @@ public class UserInterface {
 
     public static Scanner scanner = new Scanner(System.in);
     public static boolean run = true;
+    public static boolean extra = false;
+    public static int pizzaSize = 0;
     public static int userInput;
     private static Order order;
     public static void main(String[] args) {
@@ -54,6 +56,7 @@ public class UserInterface {
     //display product list
     public static void orderScreen(){
         System.out.println();
+        System.out.println("====================================");
         System.out.println("Pleas Select a number");
         System.out.println("1)Add Pizza \n" +
                 "2)Add Drink \n" +
@@ -95,6 +98,7 @@ public class UserInterface {
     }
     public static void addPizza(){
         // showing a Crust list and save
+        System.out.println("====================================");
         System.out.println("Select your crust");
         System.out.println("1)Thin");
         System.out.println("2)Regular");
@@ -138,6 +142,7 @@ public class UserInterface {
             }
         }
 // asking the user for stuffed crust and save true or false
+        System.out.println("====================================");
         System.out.println("Do you want stuffed crust?");
         System.out.println("1)Yes");
         System.out.println("2)No");
@@ -169,30 +174,29 @@ public class UserInterface {
         }
 
         //show the size list and check the user input and save the size
-
+        System.out.println("====================================");
         System.out.println("Select pizza size");
-        System.out.println("1)8\"");
-        System.out.println("2)12\"");
-        System.out.println("3)16\"");
-        int size = 0;
+        System.out.println("1)8\" $8.50");
+        System.out.println("2)12\" $12.00");
+        System.out.println("3)16\" $16.50");
         run = true;
         while (run) {
             try {
                 userInput = scanner.nextInt();
                 switch (userInput) {
                     case 1:
-                        size = 8;
-                        System.out.println("selected 8\"" );
+                        pizzaSize = 8;
+                        System.out.println("selected 8\" for $8.50" );
                         run = false;
                         break;
                     case 2:
-                        size = 12;
-                        System.out.println("selected 12\"" );
+                        pizzaSize = 12;
+                        System.out.println("selected 12\" for $12.00" );
                         run = false;
                         break;
                     case 3:
-                        size = 16;
-                        System.out.println("selected 16\"" );
+                        pizzaSize = 16;
+                        System.out.println("selected 16\" for $16.50" );
                         run = false;
                         break;
 
@@ -206,13 +210,12 @@ public class UserInterface {
             }
 
         }
-        Pizza pizza = new Pizza(crust,size,stuffedCrust);
+        Pizza pizza = new Pizza(crust,pizzaSize,stuffedCrust);
 
 
         // showing a Meat list and save
        // check the user input
         run = true;
-        boolean extra;
             while (run) {
                 try {
                     meatDisplay();
@@ -274,7 +277,7 @@ public class UserInterface {
                     case 1:
                         extra = askExtra("Cheese mozzarella");
                         pizza.addTopping(new Cheese("Mozzarella", extra));
-                        System.out.println("FMozzarella cheese added");
+                        System.out.println("Mozzarella cheese added");
                         break;
                     case 2:
                         extra = askExtra("Cheese Parmesan");
@@ -424,8 +427,15 @@ public class UserInterface {
     }
     // showing a Meat list
     public static void meatDisplay() {
+        System.out.println("====================================");
         System.out.println("Select your Toppings");
-        System.out.println("Meat");
+        if (pizzaSize == 8){
+            System.out.println("Meat + $1.00 each");
+        } else if (pizzaSize == 12) {
+            System.out.println("Meat + $2.00 each");
+        } else if (pizzaSize == 16) {
+            System.out.println("Meat + $3.00 each");
+        }
         System.out.println("1)pepperoni");
         System.out.println("2)sausage");
         System.out.println("3)ham");
@@ -436,6 +446,7 @@ public class UserInterface {
     }
     //Showing RegularToppings list
     public static void regularToppingDisplay() {
+        System.out.println("====================================");
         System.out.println("Select your RegularTopping");
         System.out.println("1)Onion");
         System.out.println("2)Mushrooms");
@@ -450,6 +461,7 @@ public class UserInterface {
     }
     //showing sauce list
     public static void sauceDisplay() {
+        System.out.println("====================================");
         System.out.println("Select your Sauce");
         System.out.println("1)Marinara");
         System.out.println("2)Alfredo");
@@ -461,7 +473,15 @@ public class UserInterface {
     }
     //Showing cheese list
     public static void cheeseDisplay() {
+        System.out.println("====================================");
         System.out.println("Select your cheese");
+        if (pizzaSize == 8){
+            System.out.println("cheese + $0.75 each");
+        } else if (pizzaSize == 12) {
+            System.out.println("cheese + $1.50 each");
+        } else if (pizzaSize == 16) {
+            System.out.println("cheese + $2.25 each");
+        }
         System.out.println("1)Mozzarella");
         System.out.println("2)Parmesan");
         System.out.println("3)Ricotta");
@@ -472,10 +492,22 @@ public class UserInterface {
 
     // asking for extra
     public static boolean askExtra (String type){
-        System.out.println("Do you want extra " + type + "?");
+        System.out.println("====================================");
+        if (pizzaSize == 8 && type.startsWith("Meat")){
+            System.out.println("Do you want extra " + type +" +$0.50" + "?");
+        } else if (pizzaSize == 8 && type.startsWith("Cheese")) {
+            System.out.println("Do you want extra " + type +" +$0.30" + "?");
+        }else if (pizzaSize == 12 && type.startsWith("Meat")) {
+            System.out.println("Do you want extra " + type +" +$1.00" + "?");
+        }else if (pizzaSize == 12 && type.startsWith("Cheese")) {
+            System.out.println("Do you want extra " + type +" +$0.60" + "?");
+        } else if (pizzaSize == 16 && type.startsWith("Meat")) {
+            System.out.println("Do you want extra " + type +" +$1.50" + "?");
+        }else if (pizzaSize == 16 && type.startsWith("Cheese")) {
+            System.out.println("Do you want extra " + type +" +$0.90" + "?");
+        }
         System.out.println("1)Yes");
         System.out.println("2)No");
-        boolean extra = false;
         run = true;
         while (run) {
             try {
@@ -505,6 +537,7 @@ public class UserInterface {
     }
 // ask the user for the drink and save
     public static void addDrink(){
+        System.out.println("====================================");
         System.out.println("select your drink");
         System.out.println("1)cola");
         System.out.println("2)lemonade");
@@ -550,11 +583,11 @@ public class UserInterface {
             }
         }
         //show the size list and check the user input and save the size
-
+        System.out.println("====================================");
         System.out.println("Select drink size");
-        System.out.println("1)Small");
-        System.out.println("2)Medium");
-        System.out.println("3)Large");
+        System.out.println("1)Small $2.00");
+        System.out.println("2)Medium $2.50");
+        System.out.println("3)Large $3.00");
         String drinkSize = "";
         run = true;
         while (run) {
@@ -590,7 +623,6 @@ public class UserInterface {
 
         Drink userDrink = new Drink(drinkFlavor,drinkSize);
         order.addItem(userDrink);
-        System.out.println(order.getTotal());
         orderScreen();
     }
     public static void addGarlicKnots(){
@@ -602,15 +634,18 @@ public class UserInterface {
     public static void checkout(){
         if (order.isEmpty()){
             System.out.println("order Empty");
+            orderScreen();
         }
-        System.out.println("Total:$" + order.getTotal());
+        System.out.println("====================================");
+        System.out.println("|| Total:$" + order.getTotal());
         for (OrderItem item : order.getItems()) {
-            System.out.println(item.getDescription() + " - $" + item.getPrice());
+            System.out.println("|| " + item.getDescription() + " is - $" + item.getPrice());
         }
-
-        System.out.println("Confirm your order");
-        System.out.println("1)Confirm");
-        System.out.println("0)Cancel");
+        System.out.println("====================================");
+        System.out.println("|| Confirm your order             ||");
+        System.out.println("|| 1)Confirm                      ||");
+        System.out.println("|| 0)Cancel                       ||");
+        System.out.println("====================================");
         boolean confirm= false;
         run = true;
         while (run) {
@@ -619,6 +654,14 @@ public class UserInterface {
                 switch (userInput) {
                     case 1:
                         confirm = true;
+                        ReceiptWriter.saveReceipt(order);
+                        System.out.println("****************************************");
+                        System.out.println("+                                      +");
+                        System.out.println("+++++ Thank for you ordering here! +++++");
+                        System.out.println("+               PIZZA N                +");
+                        System.out.println("+                                      +");
+                        System.out.println("****************************************");
+                        System.out.println();
                         run = false;
                         homeScreen();
                         break;

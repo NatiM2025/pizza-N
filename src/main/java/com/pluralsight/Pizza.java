@@ -10,7 +10,7 @@ public class Pizza implements OrderItem {
     private boolean stuffedCrust;
     private List<Topping> toppings;
 
-    public Pizza(String crust, int size, boolean stuffedCrust) {
+   public Pizza(String crust, int size, boolean stuffedCrust) {
         this.crust = crust;
         this.size = size;
         this.stuffedCrust = stuffedCrust;
@@ -60,7 +60,14 @@ public class Pizza implements OrderItem {
             text += ", stuffed crust";
         }
         for (Topping topping : toppings) {
-            text += ", " + topping.getName();
+            if (topping instanceof Meat meat && meat.isExtra()){
+                text += ", With extra " + topping.getName();
+            }else if (topping instanceof Cheese cheese && cheese.isExtra()){
+                text += ", With extra " + topping.getName();
+            }
+            else {
+                text += ", " + topping.getName();
+            }
         }
         return text;
     }
