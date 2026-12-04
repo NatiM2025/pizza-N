@@ -48,8 +48,6 @@ public class UserInterface {
                 scanner.nextLine();
             }
 
-
-
         }
 
     }
@@ -60,8 +58,9 @@ public class UserInterface {
         System.out.println("Pleas Select a number");
         System.out.println("1)Add Pizza \n" +
                 "2)Add Drink \n" +
-                "3)Add Garlic Knots \n" +
-                "4)Checkout \n" +
+                "3)Add Garlic Knots \n"+
+                "4)Add Signature Pizza \n" +
+                "5)Checkout \n" +
                 "0)Cancel Order");
 
         // check the user input
@@ -80,6 +79,9 @@ public class UserInterface {
                     addGarlicKnots();
                     break;
                 case 4:
+                    addSignaturePizza();
+                    break;
+                case 5:
                     checkout();
                     break;
                 case 0:
@@ -188,42 +190,7 @@ public class UserInterface {
         }
 
         //show the size list and check the user input and save the size
-        System.out.println("====================================");
-        System.out.println("Select pizza size");
-        System.out.println("1)8\" $8.50");
-        System.out.println("2)12\" $12.00");
-        System.out.println("3)16\" $16.50");
-        run = true;
-        while (run) {
-            try {
-                userInput = scanner.nextInt();
-                switch (userInput) {
-                    case 1:
-                        pizzaSize = 8;
-                        System.out.println("selected 8\" for $8.50" );
-                        run = false;
-                        break;
-                    case 2:
-                        pizzaSize = 12;
-                        System.out.println("selected 12\" for $12.00" );
-                        run = false;
-                        break;
-                    case 3:
-                        pizzaSize = 16;
-                        System.out.println("selected 16\" for $16.50" );
-                        run = false;
-                        break;
-
-                    default:
-                        System.out.println("Wrong Number Pleas select 1, 2 or 3 Only");
-                }
-
-            } catch (Exception e) {
-                System.out.println("Wrong input Pleas select 1, 2, or 3 Only");
-                scanner.nextLine();
-            }
-
-        }
+        crustSize();
         Pizza pizza = new Pizza(crust,pizzaSize,stuffedCrust);
 
 
@@ -697,4 +664,86 @@ public class UserInterface {
         }
 
         }
+        //
+    private static void addSignaturePizza() {
+        System.out.println("1)Margherita  ");
+        System.out.println("2)Veggie");
+        System.out.println("0)Cancel");
+        run = true;
+        while (run) {
+            try {
+                userInput = scanner.nextInt();
+                switch (userInput) {
+                    case 1:
+                        crustSize();
+                        Pizza pizzaMargherita = new MargheritaPizza(pizzaSize);
+                        order.addItem(pizzaMargherita);
+                        System.out.println("Total $" + order.getTotal());
+                        orderScreen();
+                        run = false;
+                        break;
+                    case 2:
+                        crustSize();
+                        Pizza pizzaVeggie =new VeggiePizza(pizzaSize);
+                        order.addItem(pizzaVeggie);
+                        System.out.println("Total $" + order.getTotal());
+                        orderScreen();
+                        run = false;
+                        break;
+                    case 0:
+                        return;
+
+                    default:
+                        System.out.println("Wrong Number Pleas select 1, 2 or 3 Only");
+                }
+
+            } catch (Exception e) {
+                System.out.println("Wrong input Pleas select 1, 2, or 3 Only");
+                scanner.nextLine();
+            }
+
+        }
+    }
+
+
+    // Asks for a pizza size and saves it
+    public static void crustSize(){
+        System.out.println("====================================");
+        System.out.println("Select pizza size");
+        System.out.println("1)8\" $8.50");
+        System.out.println("2)12\" $12.00");
+        System.out.println("3)16\" $16.50");
+        run = true;
+        while (run) {
+            try {
+                userInput = scanner.nextInt();
+                switch (userInput) {
+                    case 1:
+                        pizzaSize = 8;
+                        System.out.println("selected 8\" for $8.50" );
+                        run = false;
+                        break;
+                    case 2:
+                        pizzaSize = 12;
+                        System.out.println("selected 12\" for $12.00" );
+                        run = false;
+                        break;
+                    case 3:
+                        pizzaSize = 16;
+                        System.out.println("selected 16\" for $16.50" );
+                        run = false;
+                        break;
+
+                    default:
+                        System.out.println("Wrong Number Pleas select 1, 2 or 3 Only");
+                }
+
+            } catch (Exception e) {
+                System.out.println("Wrong input Pleas select 1, 2, or 3 Only");
+                scanner.nextLine();
+            }
+
+        }
+
+    }
 }
