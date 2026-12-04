@@ -11,10 +11,10 @@ import java.time.format.DateTimeFormatter;
 public class ReceiptWriter {
 
     public static void saveReceipt (Order order){
-        String name = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss")) + ".txt";
+        String dateTime = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss")) + ".txt";
         new File("receipts").mkdirs();
 
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter("receipts/" + name))) {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter("receipts/" + dateTime))) {
 
             writer.write("Receipt");
             writer.newLine();
